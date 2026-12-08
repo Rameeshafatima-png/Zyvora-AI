@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="/static/style.css">
 
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
@@ -41,7 +41,7 @@
 
         <div class="sidebar-bottom">
             <div class="profile">
-                <div class="avatar">N</div>
+                <div class="avatar">Z</div>
                 <div class="profile-info">
                     <strong>Zyvora Assistant</strong>
                     <small>AI Support</small>
@@ -144,7 +144,7 @@
             <div class="composer">
                 <textarea
                     id="messageInput"
-                    placeholder="Message Nova AI..."
+                    placeholder="Message Zyvora AI..."
                     rows="1"
                     maxlength="2000"
                 ></textarea>
@@ -155,7 +155,7 @@
             </div>
 
             <p class="composer-note">
-                Nova AI can make mistakes. Please verify important information.
+                Zyvora AI can make mistakes. Please verify important information.
             </p>
 
         </footer>
@@ -191,7 +191,7 @@
         }
     }
 
-    const savedTheme = localStorage.getItem("nova-theme") || "light";
+    const savedTheme = localStorage.getItem("zyvora-theme") || "light";
     applyTheme(savedTheme);
 
     themeToggle.addEventListener("click", () => {
@@ -200,7 +200,7 @@
 
         const newTheme = currentTheme === "dark" ? "light" : "dark";
 
-        localStorage.setItem("nova-theme", newTheme);
+        localStorage.setItem("zyvora-theme", newTheme);
         applyTheme(newTheme);
     });
 
