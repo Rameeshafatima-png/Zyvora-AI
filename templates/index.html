@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nova AI | Smart Assistant</title>
+    <title>Zyvora AI | Smart Assistant</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,8 +21,8 @@
 
     <aside class="sidebar">
         <div class="brand">
-            <div class="brand-icon">N</div>
-            <span>nova<span class="brand-dot">.</span></span>
+            <div class="brand-icon">Z</div>
+            <span>zyvora<span class="brand-dot">.</span></span>
         </div>
 
         <button class="new-chat-btn" id="newChatBtn">
@@ -43,7 +43,7 @@
             <div class="profile">
                 <div class="avatar">N</div>
                 <div class="profile-info">
-                    <strong>Nova Assistant</strong>
+                    <strong>Zyvora Assistant</strong>
                     <small>AI Support</small>
                 </div>
                 <span class="profile-menu">•••</span>
@@ -78,7 +78,7 @@
 
                 <div class="welcome-icon">✦</div>
 
-                <p class="welcome-tag">YOUR AI WORKSPACE</p>
+                <p class="welcome-tag">YOUR ZYVORA WORKSPACE</p>
 
                 <h1>How can we help<br>you today?</h1>
 
@@ -131,7 +131,7 @@
             <div class="messages" id="messages"></div>
 
             <div class="typing-indicator" id="typingIndicator">
-                <div class="typing-avatar">N</div>
+                <div class="typing-avatar">Z</div>
                 <div class="typing-content">
                     <span></span><span></span><span></span>
                 </div>
@@ -231,14 +231,14 @@
 
         const avatar = document.createElement("div");
         avatar.className = "message-avatar";
-        avatar.textContent = role === "assistant" ? "N" : "Y";
+        avatar.textContent = role === "assistant" ? "Z" : "Y";
 
         const contentWrapper = document.createElement("div");
         contentWrapper.className = "message-content";
 
         const name = document.createElement("div");
         name.className = "message-name";
-        name.textContent = role === "assistant" ? "Nova AI" : "You";
+        name.textContent = role === "assistant" ? "Zyvora AI" : "You";
 
         const bubble = document.createElement("div");
         bubble.className = "message-bubble";

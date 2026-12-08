@@ -71,14 +71,14 @@ function addMessage(role, content) {
 
     const avatar = document.createElement("div");
     avatar.className = "message-avatar";
-    avatar.textContent = role === "user" ? "Y" : "N";
+    avatar.textContent = role === "assistant" ? "Z" : "Y";
 
     const contentBox = document.createElement("div");
     contentBox.className = "message-content";
 
     const name = document.createElement("div");
     name.className = "message-name";
-    name.textContent = role === "user" ? "You" : "Nova AI";
+    name.textContent = role === "assistant" ? "Zyvora AI" : "You";
 
     const bubble = document.createElement("div");
     bubble.className = "message-bubble";
