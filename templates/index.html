@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova AI | Smart Assistant</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+</head>
+
+<body>
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            <span>nova<span class="brand-dot">.</span></span>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">
+            <span>＋</span> New conversation
+        </button>
+
+        <div class="sidebar-section">
+            <p class="sidebar-label">WORKSPACE</p>
+            <div class="nav-item active">
+                <span>◈</span> AI Assistant
+            </div>
+            <div class="nav-item">
+                <span>◷</span> Recent chats
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">N</div>
+                <div class="profile-info">
+                    <strong>Nova Assistant</strong>
+                    <small>AI Support</small>
+                </div>
+                <span class="profile-menu">•••</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="topbar-label">WORKSPACE / CHAT</p>
+                <h2>AI Assistant</h2>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="online-status">
+                    <span class="status-dot"></span>
+                    Online
+                </div>
+
+                <button class="theme-toggle" id="themeToggle" title="Switch theme">
+                    <span id="themeIcon">☾</span>
+                    <span id="themeText">Dark mode</span>
+                </button>
+            </div>
+        </header>
+
+        <section class="chat-area" id="chatArea">
+
+            <div class="welcome-screen" id="welcomeScreen">
+
+                <div class="welcome-icon">✦</div>
+
+                <p class="welcome-tag">YOUR AI WORKSPACE</p>
+
+                <h1>How can we help<br>you today?</h1>
+
+                <p class="welcome-description">
+                    Your intelligent assistant for customer support,
+                    information and everyday questions.
+                </p>
+
+                <div class="suggestion-grid">
+
+                    <button class="suggestion-card" data-prompt="I need help with a customer support issue.">
+                        <div class="suggestion-icon icon-blue">◈</div>
+                        <div>
+                            <strong>Customer Support</strong>
+                            <p>Get help with your queries</p>
+                        </div>
+                        <span class="card-arrow">↗</span>
+                    </button>
+
+                    <button class="suggestion-card" data-prompt="I have a question about billing and payments.">
+                        <div class="suggestion-icon icon-orange">$</div>
+                        <div>
+                            <strong>Billing & Payments</strong>
+                            <p>Understand payments and bills</p>
+                        </div>
+                        <span class="card-arrow">↗</span>
+                    </button>
+
+                    <button class="suggestion-card" data-prompt="How can I secure my account?">
+                        <div class="suggestion-icon icon-green">⌑</div>
+                        <div>
+                            <strong>Account Security</strong>
+                            <p>Keep your account protected</p>
+                        </div>
+                        <span class="card-arrow">↗</span>
+                    </button>
+
+                    <button class="suggestion-card" data-prompt="I need technical assistance.">
+                        <div class="suggestion-icon icon-purple">⌘</div>
+                        <div>
+                            <strong>Technical Help</strong>
+                            <p>Resolve technical problems</p>
+                        </div>
+                        <span class="card-arrow">↗</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="messages" id="messages"></div>
+
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-avatar">N</div>
+                <div class="typing-content">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="composer-section">
+
+            <div class="composer">
+                <textarea
+                    id="messageInput"
+                    placeholder="Message Nova AI..."
+                    rows="1"
+                    maxlength="2000"
+                ></textarea>
+
+                <button id="sendBtn" class="send-btn" title="Send message">
+                    ↑
+                </button>
+            </div>
+
+            <p class="composer-note">
+                Nova AI can make mistakes. Please verify important information.
+            </p>
+
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    const messageInput = document.getElementById("messageInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const messages = document.getElementById("messages");
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const typingIndicator = document.getElementById("typingIndicator");
+    const newChatBtn = document.getElementById("newChatBtn");
+
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeText = document.getElementById("themeText");
+
+    let conversationHistory = [];
+    let isSending = false;
+
+    // Theme settings
+    function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+
+        if (theme === "dark") {
+            themeIcon.textContent = "☀";
+            themeText.textContent = "Light mode";
+        } else {
+            themeIcon.textContent = "☾";
+            themeText.textContent = "Dark mode";
+        }
+    }
+
+    const savedTheme = localStorage.getItem("nova-theme") || "light";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+        localStorage.setItem("nova-theme", newTheme);
+        applyTheme(newTheme);
+    });
+
+    // Markdown formatting
+    function formatMessage(text) {
+        if (typeof marked === "undefined" ||
+            typeof DOMPurify === "undefined") {
+            return escapeHTML(text).replace(/\n/g, "<br>");
+        }
+
+        const html = marked.parse(text);
+        return DOMPurify.sanitize(html);
+    }
+
+    function escapeHTML(text) {
+        return text.replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+    function addMessage(role, content) {
+        const message = document.createElement("div");
+        message.className = `message ${role}-message`;
+
+        const avatar = document.createElement("div");
+        avatar.className = "message-avatar";
+        avatar.textContent = role === "assistant" ? "N" : "Y";
+
+        const contentWrapper = document.createElement("div");
+        contentWrapper.className = "message-content";
+
+        const name = document.createElement("div");
+        name.className = "message-name";
+        name.textContent = role === "assistant" ? "Nova AI" : "You";
+
+        const bubble = document.createElement("div");
+        bubble.className = "message-bubble";
+
+        if (role === "assistant") {
+            bubble.innerHTML = formatMessage(content);
+        } else {
+            bubble.textContent = content;
+        }
+
+        contentWrapper.appendChild(name);
+        contentWrapper.appendChild(bubble);
+
+        message.appendChild(avatar);
+        message.appendChild(contentWrapper);
+
+        messages.appendChild(message);
+
+        messages.scrollTop = messages.scrollHeight;
+        return message;
+    }
+
+    async function sendMessage(customMessage = null) {
+        if (isSending) return;
+
+        const message = (customMessage || messageInput.value).trim();
+
+        if (!message) return;
+
+        isSending = true;
+        sendBtn.disabled = true;
+
+        welcomeScreen.style.display = "none";
+        addMessage("user", message);
+
+        messageInput.value = "";
+        messageInput.style.height = "auto";
+
+        typingIndicator.style.display = "flex";
+        messages.scrollTop = messages.scrollHeight;
+
+        try {
+            const response = await fetch("/api/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: message,
+                    history: conversationHistory
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Something went wrong.");
+            }
+
+            if (!data.reply) {
+                throw new Error("The assistant returned an empty response.");
+            }
+
+            addMessage("assistant", data.reply);
+
+            conversationHistory.push(
+                { role: "user", content: message },
+                { role: "assistant", content: data.reply }
+            );
+
+        } catch (error) {
+            addMessage(
+                "assistant",
+                "Sorry, something went wrong. Please try again.\n\n" +
+                error.message
+            );
+        } finally {
+            typingIndicator.style.display = "none";
+            isSending = false;
+            sendBtn.disabled = false;
+            messageInput.focus();
+        }
+    }
+
+    sendBtn.addEventListener("click", () => sendMessage());
+
+    messageInput.addEventListener("keydown", event => {
+        if (event.key === "Enter" && !event.shiftKey) {
+            event.preventDefault();
+            sendMessage();
+        }
+    });
+
+    messageInput.addEventListener("input", () => {
+        messageInput.style.height = "auto";
+        messageInput.style.height =
+            Math.min(messageInput.scrollHeight, 140) + "px";
+    });
+
+    document.querySelectorAll(".suggestion-card").forEach(card => {
+        card.addEventListener("click", () => {
+            sendMessage(card.dataset.prompt);
+        });
+    });
+
+    newChatBtn.addEventListener("click", () => {
+        conversationHistory = [];
+        messages.innerHTML = "";
+        welcomeScreen.style.display = "flex";
+        messageInput.value = "";
+        messageInput.focus();
+    });
+</script>
+
+</body>
+</html>
