@@ -1,154 +1,306 @@
-# Enterprise AI Customer Support Chatbot
+# Zyvora AI — Enterprise Customer Support Assistant
 
-An AI-powered customer support assistant that answers customer questions in real time, remembers the conversation, and keeps a professional tone. It is built with a Flask backend, the Groq LLM API, and a responsive HTML/CSS/JavaScript interface.
+An intelligent, AI-powered customer support chatbot designed to deliver fast, context-aware, and professional customer interactions.
 
-**Live demo:** _add your Vercel link here_
+Zyvora AI combines a Flask backend with Groq-powered language models and a responsive web interface to create a smooth conversational support experience. It maintains recent conversation context, handles common customer queries, and provides clear responses through a modern chat interface.
 
-## Screenshots
+**Live Demo:** [Add your Vercel deployment URL](https://vercel.com/)
 
-| Chat interface | Conversation memory |
-|---|---|
-| ![Chat interface](screenshots/chat.png) | ![Memory](screenshots/memory.png) |
+**GitHub Repository:** [Add your repository URL](https://github.com/)
 
-> Add your own screenshots to a `screenshots/` folder before submitting.
+---
 
-## Features
+## Overview
 
-- **AI chat:** customers send a message and receive a context-aware reply from a Groq-hosted LLM.
-- **Conversation memory:** the frontend sends the recent conversation with each request, so the assistant can follow up on earlier questions.
-- **Professional persona:** a configurable system prompt sets the assistant's tone, scope, and escalation rules.
-- **Error handling:** empty messages, oversized input, missing API keys, invalid keys, rate limits, and upstream API failures all return clear messages to the user.
-- **Secure configuration:** secrets live in `.env`, which is excluded from Git. `.env.example` documents every setting.
-- **Responsive UI:** works on desktop and mobile, with a typing indicator, keyboard shortcuts, and a "New chat" reset.
+Zyvora AI is an enterprise-style customer support assistant built to demonstrate how modern language models can improve digital customer interactions.
 
-## Tech Stack
+Users can ask questions, receive AI-generated responses, and continue conversations without losing recent context. The application uses a lightweight Flask API and a browser-based frontend, making it suitable for local development and serverless deployment.
+
+## Key Features
+
+- **AI-Powered Conversations** — Generates natural-language responses using the Groq API.
+- **Context-Aware Chat** — Uses recent conversation history to support relevant follow-up questions.
+- **Professional Assistant Persona** — Configurable system instructions define the assistant's tone and behavior.
+- **Responsive Interface** — Designed to work across desktop and mobile screens.
+- **Real-Time Interaction** — Sends messages asynchronously without reloading the page.
+- **Typing Indicator** — Provides visual feedback while the assistant is generating a response.
+- **New Chat Functionality** — Allows users to reset the current conversation.
+- **Input Validation** — Handles empty and oversized messages.
+- **Error Handling** — Provides readable feedback for API configuration issues, rate limits, and upstream failures.
+- **Environment-Based Configuration** — Keeps sensitive API credentials outside the source code.
+
+## Technology Stack
 
 | Layer | Technology |
 |---|---|
 | Backend | Python, Flask |
-| LLM | Groq API (`llama-3.3-70b-versatile` by default) |
-| Config | python-dotenv |
-| Frontend | HTML, CSS, vanilla JavaScript |
+| AI Integration | Groq API |
+| Language Model | Llama 3.3 70B Versatile |
+| Frontend | HTML5, CSS3, JavaScript |
+| Configuration | Python-dotenv |
+| API Communication | REST API, JSON |
 | Deployment | Vercel |
+| Version Control | Git, GitHub |
+
+## Application Architecture
+
+```text
+              USER
+                |
+                v
+       Responsive Web Interface
+          HTML / CSS / JS
+                |
+                v
+          Flask REST API
+                |
+          Input Validation
+                |
+                v
+       Conversation Context
+                |
+                v
+           Groq API
+                |
+                v
+         Language Model
+                |
+                v
+       AI-Generated Response
+                |
+                v
+        Chat Interface
+```
 
 ## Project Structure
 
-```
+```text
 enterprise-ai-chatbot/
-├── app.py                # Flask server, Groq integration, error handling
-├── requirements.txt      # Python dependencies
-├── .env.example          # Template for environment variables
-├── .gitignore            # Keeps .env and other local files out of Git
-├── vercel.json           # Vercel deployment config
+│
+├── app.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── vercel.json
 ├── README.md
+│
 ├── templates/
-│   └── index.html        # Chat page
-└── static/
-    ├── style.css         # Styling
-    └── script.js         # Chat logic and API calls
+│   └── index.html
+│
+├── static/
+│   ├── style.css
+│   └── script.js
+│
+└── screenshots/
+    ├── chat.png
+    └── conversation.png
 ```
 
 ## How It Works
 
-1. The user types a message in the browser. `script.js` validates it and appends it to the chat.
-2. The browser sends `POST /api/chat` with the new message and the recent history.
-3. `app.py` validates the input, builds the message list (system prompt, trimmed history, new message), and calls the Groq chat completion API.
-4. The reply returns as JSON. The frontend displays it and saves the exchange to the history for the next turn.
+1. The user enters a question through the Zyvora AI chat interface.
+2. JavaScript validates the message and sends a POST request to `/api/chat`.
+3. The request includes the new message and recent conversation history.
+4. Flask validates the request and prepares the conversation messages.
+5. The backend sends the conversation to the Groq API.
+6. The language model generates a response.
+7. Flask returns the response as JSON.
+8. JavaScript displays the answer and updates the conversation history.
 
-Conversation memory is kept in the browser, so it works on serverless hosts like Vercel where server-side memory does not persist between requests. The server only keeps the last 20 messages and caps each message at 2,000 characters.
+**Conversation Context:** Recent messages are maintained in the browser and sent with subsequent requests. This allows the assistant to understand follow-up questions without relying on persistent server-side memory.
 
-## Setup and Installation
+## Screenshots
 
-### 1. Clone the repository
+Add actual screenshots of your application inside the `screenshots/` folder.
+
+| Chat Interface | Conversation |
+|---|---|
+| ![Zyvora AI Chat](screenshots/chat.png) | ![Zyvora AI Conversation](screenshots/conversation.png) |
+
+## Getting Started
+
+Follow these steps to run Zyvora AI locally.
+
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/<your-username>/enterprise-ai-chatbot.git
+git clone https://github.com/YOUR-USERNAME/enterprise-ai-chatbot.git
 cd enterprise-ai-chatbot
 ```
 
-### 2. Create a virtual environment
+Replace `YOUR-USERNAME` with your GitHub username.
+
+### 2. Create a Virtual Environment
+
+**Windows:**
+
+```powershell
+python -m venv venv
+venv\Scripts\activate
+```
+
+**macOS / Linux:**
 
 ```bash
 python -m venv venv
-# Windows
-venv\Scripts\activate
-# macOS / Linux
 source venv/bin/activate
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+### 4. Configure Environment Variables
 
-```bash
-cp .env.example .env        # Windows: copy .env.example .env
+Create a local environment file:
+
+```powershell
+copy .env.example .env
 ```
 
-Open `.env` and add your Groq API key. You can create one for free at https://console.groq.com/keys.
+Add your Groq API key to `.env`:
 
 ```env
-GROQ_API_KEY=your_real_key_here
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=llama-3.3-70b-versatile
+COMPANY_NAME=Zyvora AI
 ```
 
-### 5. Run the app
+Get your API key from [Groq Console](https://console.groq.com/keys).
+
+**Security Note:** Never upload your real `.env` file or API key to GitHub.
+
+### 5. Run the Application
 
 ```bash
 python app.py
 ```
 
-Open http://127.0.0.1:5000 in your browser.
+Open your browser:
 
-## API Reference
+```text
+http://127.0.0.1:5000
+```
 
-| Method | Endpoint | Description |
+## API Documentation
+
+Zyvora AI exposes the following endpoints:
+
+| Method | Endpoint | Purpose |
 |---|---|---|
-| `GET` | `/` | Chat interface |
-| `GET` | `/api/health` | Status check and whether the API key is configured |
-| `POST` | `/api/chat` | Send a message and receive a reply |
+| GET | `/` | Loads the chatbot interface |
+| GET | `/api/health` | Checks application and API configuration status |
+| POST | `/api/chat` | Processes a message and returns an AI response |
 
-**Request body (`/api/chat`):**
+### Chat Request
+
+**Endpoint:** `POST /api/chat`
 
 ```json
 {
-  "message": "How do I reset my password?",
+  "message": "How can I reset my password?",
   "history": [
-    { "role": "user", "content": "Hi" },
-    { "role": "assistant", "content": "Hello! How can I help?" }
+    {
+      "role": "user",
+      "content": "Hello"
+    },
+    {
+      "role": "assistant",
+      "content": "Hello! How can I help you?"
+    }
   ]
 }
 ```
 
-**Response:**
+### Successful Response
 
 ```json
-{ "reply": "To reset your password, ...", "model": "llama-3.3-70b-versatile" }
+{
+  "reply": "You can reset your password through the account settings.",
+  "model": "llama-3.3-70b-versatile"
+}
 ```
 
-**Error responses** include an `error` field with a readable message and an appropriate HTTP status (`400` for invalid input, `429` for rate limits, `500` for configuration problems, `502` for upstream failures).
+The exact response depends on the model output and application implementation.
+
+## Error Handling
+
+The application is designed to handle common request and API failures with readable error responses.
+
+| Status Code | Meaning |
+|---|---|
+| 400 | Invalid request or message |
+| 429 | API rate limit reached |
+| 500 | Server configuration or internal error |
+| 502 | Upstream AI service failure |
 
 ## Deployment on Vercel
 
-1. Push the project to GitHub. `.env` is ignored, so your key is not uploaded.
-2. In Vercel, click **Add New → Project** and import the repository.
-3. Under **Settings → Environment Variables**, add `GROQ_API_KEY` (and optionally `COMPANY_NAME` and `GROQ_MODEL`).
-4. Deploy. Vercel uses `vercel.json` to run `app.py` as a Python function.
+To deploy Zyvora AI:
 
-## Customizing the Assistant
+1. Push the project to a GitHub repository.
+2. Open [Vercel](https://vercel.com/).
+3. Select **Add New → Project**.
+4. Import your GitHub repository.
+5. Configure the required environment variables:
 
-Edit `SYSTEM_PROMPT` in `app.py` to change the persona, scope, or escalation policy. Set `COMPANY_NAME` in `.env` to brand the assistant. In a production setting, you would connect the assistant to your knowledge base or order system (for example with retrieval-augmented generation) so it answers from verified company data rather than general knowledge.
+```env
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=llama-3.3-70b-versatile
+COMPANY_NAME=Zyvora AI
+```
 
-## Future Improvements
+6. Verify the project configuration and deployment settings.
+7. Deploy the application.
+8. Open the generated deployment URL and test the chatbot.
 
-- Retrieval-augmented generation over FAQ and policy documents
-- Human handoff with ticket creation
-- Persistent conversation storage (PostgreSQL or Redis)
-- User authentication and per-customer history
-- Analytics dashboard for common questions and resolution rates
+**Important:** The Vercel deployment configuration must match the Flask application structure and runtime requirements.
+
+## Security Considerations
+
+- API credentials are stored in environment variables.
+- `.env` should be excluded through `.gitignore`.
+- `.env.example` provides a template without exposing secrets.
+- User input is validated before processing.
+- Conversation history should be limited to a reasonable size.
+- API errors should be handled without exposing secret credentials.
+
+## Future Enhancements
+
+Potential improvements for future versions include:
+
+- Retrieval-Augmented Generation (RAG) using company FAQs and support documents.
+- Human support escalation and ticket creation.
+- Persistent conversation storage using PostgreSQL or Redis.
+- User authentication and customer-specific chat history.
+- Admin dashboard and conversation analytics.
+- Multilingual customer support.
+- Knowledge-base integration for more reliable company-specific answers.
+
+## Learning Outcomes
+
+This project demonstrates practical implementation of:
+
+- Flask backend development.
+- REST API design and JSON communication.
+- Large Language Model integration.
+- Prompt engineering and assistant configuration.
+- Conversation context management.
+- Frontend and backend integration.
+- Environment-based secret management.
+- GitHub version control and deployment workflows.
 
 ## Author
 
-**Rameesha Fatima**, AI & Data Science learner, Karachi, Pakistan
+**Rameesha Fatima**  
+AI & Data Science Learner
+
+[GitHub](https://github.com/Rameeshafatima-png)
+
+[LinkedIn](https://www.linkedin.com/in/rameesha-fatima-821b43377/)
+
+---
+
+**Zyvora AI — Intelligent Conversations. Better Customer Experiences.**
